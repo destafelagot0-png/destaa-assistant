@@ -1,7 +1,7 @@
 <!-- ============================================================
      DESTAA.COM — FLOATING AI TWIN WIDGET
      Paste into WPCode as an HTML snippet, location: Site Wide Footer.
-     Change API_URL below to your Render URL + /chat.
+     Talks to https://destaa-assistant.onrender.com/chat
      Everything is prefixed fdc- so it never clashes with page styles.
      ============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,12 +48,21 @@
 #fdc-root .fdc-go svg{width:22px;height:22px}
 #fdc-root .fdc-launch:hover .fdc-go{transform:translateX(3px)}
 #fdc-root .fdc-i-close{display:none}
+/* guard: themes often clip buttons or resize spans/images; keep the avatar free to rise above */
+#fdc-root .fdc-launch{overflow:visible!important;max-width:none!important;min-width:0!important;line-height:1!important}
+#fdc-root .fdc-av{position:absolute!important;display:block!important;top:auto!important;bottom:0!important;width:var(--av)!important;height:var(--avh)!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#fdc-root .fdc-av img{position:absolute!important;top:auto!important;left:0!important;bottom:-3px!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important}
+#fdc-root .fdc-pop{display:block!important;overflow:visible!important}
+#fdc-root .fdc-launch svg{max-width:none!important;max-height:none!important}
+#fdc-root .fdc-label-main,#fdc-root .fdc-go,#fdc-root .fdc-spark{align-self:center!important;max-height:none!important;min-height:0!important}
+#fdc-root .fdc-label-main{height:auto!important;display:inline-block!important}
 /* open: collapse to a round close button */
 #fdc-root.fdc-open .fdc-launch{padding:0 5px;width:64px;justify-content:center}
 #fdc-root.fdc-open .fdc-av,#fdc-root.fdc-open .fdc-pop,
 #fdc-root.fdc-open .fdc-spark,#fdc-root.fdc-open .fdc-label-main,#fdc-root.fdc-open .fdc-i-go{display:none}
 #fdc-root.fdc-open .fdc-go{margin:0}
 #fdc-root.fdc-open .fdc-i-close{display:block}
+#fdc-root.fdc-open .fdc-av,#fdc-root.fdc-open .fdc-pop{display:none!important}
 
 /* ── panel ── */
 #fdc-root .fdc-panel{
@@ -173,7 +182,7 @@
 <script>
 (function () {
   /* ── CONFIG ─────────────────────────────────────────── */
-  var API_URL = window.FDC_API_URL || 'https://YOUR-RENDER-APP.onrender.com/chat';
+  var API_URL = window.FDC_API_URL || 'https://destaa-assistant.onrender.com/chat';
   var WELCOME = "Hi! I'm Felagot's AI twin. Ask me about my experience, skills and projects, or when I'm available for a call.";
   var STARTERS = [
     "What's your Power BI experience?",
