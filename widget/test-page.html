@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Widget local test</title>
+<style>body{margin:0;font-family:sans-serif;background:#f4f4f0;padding:40px;color:#555}</style>
+<!-- Points the widget at your local backend instead of Render -->
+<script>window.FDC_API_URL = 'http://localhost:8000/chat';</script>
+</head>
+<body>
+<h1>Local widget test</h1>
+<p>Backend must be running on port 8000, with http://localhost:5500 added to ALLOWED_ORIGINS in .env.</p>
+<div id="slot"></div>
+<script>
+  // Loads the real widget file so this page always tests the current version.
+  fetch('destaa-chat-widget.html').then(function (r) { return r.text(); }).then(function (html) {
+    document.getElementById('slot').appendChild(document.createRange().createContextualFragment(html));
+  });
+</script>
+</body>
+</html>
